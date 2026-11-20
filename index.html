@@ -367,6 +367,7 @@ input[type=range]::-moz-range-thumb{width:1.6rem;height:1.6rem;border-radius:50%
 .book3d .pg,.book3d .leaf{position:absolute;top:0;left:50%;width:50%;height:100%}
 .book3d .pg{border-radius:0 4px 4px 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 .book3d img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.book3d .face.back.pic{padding:0}
 .book3d .leaf{transform-origin:left center;transform-style:preserve-3d}
 .book3d .l1{transform:rotateY(calc(var(--o) * -180deg));z-index:3}
 .book3d .l2{transform:rotateY(calc(var(--f) * -180deg));z-index:2}
@@ -684,23 +685,23 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   <div class="wrap">
     <div class="ex-text">
       <h2>What a finished product looks like</h2>
-      <p class="intro">A 40 to 60 page PDF built around what your audience already watches. Scroll to open the swirl roll book, made for a made-up baking account.</p>
-      <div class="ex-note ex-d"><b>Your cover</b><span>Your photo, your title and your name on the front.</span></div>
+      <p class="intro">A 40 to 60 page PDF built around what your audience already watches. Scroll to open Gelato at Home, made for a made-up account.</p>
+      <div class="ex-note ex-d"><b>Your cover</b><span>Your title, your name and the thing your followers know you for.</span></div>
       <ol class="ex-steps ex-d" aria-hidden="true"><li class="on">Cover</li><li>Contents</li><li>Recipe</li><li>Planner</li></ol>
       <span class="tag">Want to see a full sample made for your account? Send us your handle.</span>
     </div>
     <div class="ex-scroll">
       <div class="ex-stage">
-        <div class="ex-note ex-m"><b>Your cover</b><span>Your photo, your title and your name on the front.</span></div>
-        <div class="book3d" role="img" aria-label="The swirl roll book opening: cover, contents, a recipe page and a bake day planner">
-          <div class="pg base"><img src="img/sample-planner.jpg" alt="" width="692" height="1037"></div>
+        <div class="ex-note ex-m"><b>Your cover</b><span>Your title, your name and the thing your followers know you for.</span></div>
+        <div class="book3d" role="img" aria-label="Gelato at Home opening: cover, contents, a recipe page and a flavour planner">
+          <div class="pg base"><img src="img/book/gelato-planner.jpg" alt="" width="692" height="1037"></div>
           <div class="leaf l2">
-            <div class="face front"><img src="img/sample-recipe.jpg" alt="" width="692" height="1037"></div>
-            <div class="face back note-page"><p class="np-k">kettle &amp; crumb</p><p class="np-q">“Every recipe from my captions, finally in one place.”</p><p class="np-s">Your words, your photos, your name on the cover.</p></div>
+            <div class="face front"><img src="img/book/gelato-recipe.jpg" alt="" width="692" height="1037"></div>
+            <div class="face back pic"><img src="img/book/gelato-base.jpg" alt="" width="692" height="1037"></div>
           </div>
           <div class="leaf l1">
-            <div class="face front"><img src="img/sample-cover.jpg" alt="" width="692" height="1037"></div>
-            <div class="face back toc-page"><p class="np-k">Contents</p><p class="toc-hi">These are the bakes you asked about most, all in one place.</p><ol><li><span>The base dough</span><b>4</b></li><li><span>A schedule that fits a workday</span><b>6</b></li><li><span>Classic cinnamon swirls</span><b>10</b></li><li><span>Cardamom knots</span><b>14</b></li><li><span>Chocolate swirls</span><b>18</b></li><li><span>A Christmas batch</span><b>26</b></li><li><span>When it goes wrong</span><b>34</b></li><li><span>Bake day planner</span><b>40</b></li></ol><div class="toc-feed"><img src="img/feed/f1.jpg" alt=""><img src="img/feed/f2.jpg" alt=""><img src="img/feed/f3.jpg" alt=""></div><p class="np-s">The swirl roll book, sample</p></div>
+            <div class="face front"><img src="img/book/gelato-cover.jpg" alt="" width="692" height="1037"></div>
+            <div class="face back pic"><img src="img/book/gelato-contents.jpg" alt="" width="692" height="1037"></div>
           </div>
         </div>
         <ol class="ex-steps ex-m" aria-hidden="true"><li class="on">Cover</li><li>Contents</li><li>Recipe</li><li>Planner</li></ol>
@@ -831,7 +832,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   var fToc=bk.querySelector('.l1 .face.back'), fRec=bk.querySelector('.l2 .face.front'), fBase=bk.querySelector('.pg.base'), raf=0;
   var reader=document.createElement('div'); reader.className='reader'; reader.setAttribute('aria-hidden','true');
   var mk=function(src,extra){ var n=src.cloneNode(true); n.className='rp'+(extra?' '+extra:''); n.style.opacity=''; reader.appendChild(n); return n; };
-  var rPlan=mk(fBase), rRec=mk(fRec), rToc=mk(fToc,'toc-page');
+  var rPlan=mk(fBase), rRec=mk(fRec), rToc=mk(fToc);
   stage.appendChild(reader);
   var pageIdx=0, ctrl=document.createElement('div'); ctrl.className='ex-ctrl';
   var arr=function(d){return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="'+(d<0?'M10 3L5 8l5 5':'M6 3l5 5-5 5')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
@@ -844,7 +845,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   reader.addEventListener('click',function(){goPage(pageIdx<2?pageIdx+1:0)}); reader.style.cursor='pointer';
   lists.forEach(function(ol){[].slice.call(ol.children).forEach(function(li,k){ if(k>0){ li.style.cursor='pointer'; li.addEventListener('click',function(){ if(stage.classList.contains('reading')) goPage(k-1); }); } });});
   bPrev.disabled=true;
-  var NOTES=[['Your cover','Your photo, your title and your name on the front.'],['Contents','Every chapter comes from what your followers ask about most.'],['A recipe page','Each recipe links back to the video it came from, in grams and cups.'],['Printables','Planners and checklists your followers print out and keep using.']];
+  var NOTES=[['Your cover','Your title, your name and the thing your followers know you for.'],['Contents','Every chapter comes from what your followers ask about most.'],['A recipe page','Your amounts, your steps and your tips, from the video it came from.'],['Printables','Planners and checklists your followers print out and keep using.']];
   var seg=function(p,a,b){return ease(clamp((p-a)/(b-a)))};
   function upd(){
     var r=sc.getBoundingClientRect(), total=r.height-innerHeight*.8, p=clamp(-r.top/Math.max(total,1));
