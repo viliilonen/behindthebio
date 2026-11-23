@@ -497,6 +497,85 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   .steps{grid-template-columns:1fr}
   .deal > div{padding:1.6rem 1.4rem}
 }
+
+/* phone first: what changes on phones and small tablets */
+.ghost{display:inline-flex;align-items:center;min-height:2.75rem}
+.ex-swipe,.sw-full,.ex-mob{display:none}
+@media (max-width:860px){
+  section{padding:3.75rem 0}
+  .hero{padding:6.25rem 0 3.5rem}
+  .hero .wrap{gap:2.25rem}
+  .cta-row{margin-top:1.8rem}
+  /* the phone plays the purchase by itself, no scroll pinning */
+  .bio-scroll{height:auto}
+  .bio-stick{position:static;width:min(17rem,76vw)}
+  .bio .phone{aspect-ratio:393/660}
+  .bio-note{margin-top:.8rem;font-size:.9rem}
+  /* the sample book: one page at a time, swipe to the next */
+  .ex-scroll{display:none}
+  .ex-mob{display:inline}
+  .example{padding-bottom:3.25rem}
+  .example .wrap{gap:1.6rem}
+  .example .wrap > *{min-width:0}
+  .ex-swipe{display:block;margin:0 -1.5rem}
+  .sw-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.5rem;padding:.4rem 1.5rem 1rem;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sw-row::-webkit-scrollbar{display:none}
+  .sw-row figure{flex:0 0 min(84%,22rem);scroll-snap-align:start;margin:0}
+  .sw-pg{display:block;width:100%;padding:0;border:0;background:#fbfaf6;cursor:zoom-in;border-radius:4px;overflow:hidden;box-shadow:0 24px 44px -24px rgba(0,0,0,.75)}
+  .sw-pg img{width:100%;height:auto;aspect-ratio:692/1037;display:block}
+  .sw-pg:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+  .sw-row figcaption{margin-top:.9rem;display:grid;gap:.2rem;padding-right:.5rem}
+  .sw-row figcaption b{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.15;color:var(--paper)}
+  .sw-row figcaption span{font-size:.95rem;color:#c3c8da}
+  .sw-dots{display:flex;justify-content:center;gap:.55rem;margin-top:.2rem}
+  .sw-dots i{width:.5rem;height:.5rem;border-radius:50%;background:rgba(243,241,234,.3);transition:background .2s,transform .2s}
+  .sw-dots i.on{background:var(--butter);transform:scale(1.25)}
+  /* full-size page viewer */
+  .sw-full[open]{display:block;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--blue-deep);color:var(--paper)}
+  .sw-full::backdrop{background:var(--blue-deep)}
+  .sw-zoom{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding:3.5rem 0 5.5rem}
+  .sw-zoom img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .sw-full.big .sw-zoom{place-items:start}
+  .sw-full.big .sw-zoom img{width:692px;max-width:none;cursor:zoom-out}
+  .sw-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(.4rem + env(safe-area-inset-top)) .5rem .4rem 1.25rem;background:linear-gradient(var(--blue-deep) 60%,rgba(14,23,53,0))}
+  .sw-top b{font-family:var(--display);font-weight:400;font-size:1.1rem}
+  .sw-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:.6rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(14,23,53,0),var(--blue-deep) 40%)}
+  .sw-full button{font:inherit;font-weight:700;font-size:.95rem;min-height:2.75rem;min-width:2.75rem;padding:0 1rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+  .sw-x{background:transparent;color:var(--paper);border:0;font-size:1.6rem!important;font-weight:400!important}
+  .sw-prev,.sw-next{background:transparent;color:var(--paper);border:1.5px solid rgba(243,241,234,.5)}
+  .sw-z{background:var(--butter);color:var(--ink);border:0;flex:1}
+  .sw-full button:disabled{opacity:.3;cursor:default}
+  .sw-full button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+  /* calculator: bigger things to touch */
+  input[type=range]{height:2.75rem;background-color:transparent;background-repeat:no-repeat;background-size:100% .6rem;background-position:center}
+  input[type=range]::-webkit-slider-thumb{width:2.1rem;height:2.1rem}
+  input[type=range]::-moz-range-thumb{width:2.1rem;height:2.1rem}
+  .rates label{min-height:2.75rem;display:inline-flex;align-items:center}
+}
+@media (max-width:640px){
+  .rates label{padding:0 .85rem}
+  .rates.cur label{padding:0 .55rem}
+  .rates.cur{justify-content:space-between}
+}
+@media (max-width:520px){
+  /* how it works: number beside the text, no drawings */
+  .steps{margin-top:1.8rem;gap:0}
+  .steps .vis{display:none}
+  .steps li{display:grid;grid-template-columns:3.4rem 1fr;column-gap:.8rem;padding:1.05rem 0 1.5rem}
+  .steps li::before{grid-column:1;grid-row:1/span 2;margin:0;font-size:2.4rem}
+  .steps h3,.steps li p{grid-column:2}
+  .steps h3{padding-right:5.6rem;line-height:1.3}
+  .who{top:1.1rem}
+  #how .time{margin-top:1.2rem}
+  /* send-your-handle button within thumb reach */
+  .float-cta{left:1rem;right:1rem;bottom:calc(.75rem + env(safe-area-inset-bottom));justify-content:center;border-radius:10px;padding:0 1rem;min-height:3.25rem;font-size:1rem}
+  .float-cta .long{display:inline}.float-cta .short{display:none}
+  .float-cta svg{width:18px;height:18px}
+  footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  footer a{display:inline-block;padding:.65rem 0}
+  .ft-links{align-items:center;column-gap:1.2rem;row-gap:0}
+  .copy{min-height:2.75rem}
+}
 </style>
 </head>
 <body>
@@ -685,7 +764,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   <div class="wrap">
     <div class="ex-text">
       <h2>What a finished product looks like</h2>
-      <p class="intro">A 40 to 60 page PDF built around what your audience already watches. Scroll to open Gelato at Home, made for a made-up account.</p>
+      <p class="intro">A 40 to 60 page PDF built around what your audience already watches. <span class="ex-d">Scroll to open</span><span class="ex-mob">Swipe through</span> Gelato at Home, made for a made-up account.<span class="ex-mob"> Tap a page to read it full size.</span></p>
       <div class="ex-note ex-d"><b>Your cover</b><span>Your title, your name and the thing your followers know you for.</span></div>
       <ol class="ex-steps ex-d" aria-hidden="true"><li class="on">Cover</li><li>Contents</li><li>Recipe</li><li>Planner</li></ol>
       <span class="tag">Want to see a full sample made for your account? Send us your handle.</span>
@@ -708,7 +787,22 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
         <p class="ex-cap" aria-live="polite">The cover</p>
       </div>
     </div>
+    <div class="ex-swipe">
+      <div class="sw-row" role="group" aria-label="Pages from Gelato at Home">
+        <figure><button type="button" class="sw-pg" aria-label="Read the cover full size"><img src="img/book/gelato-cover.jpg" alt="Cover of Gelato at Home" width="692" height="1037" loading="lazy"></button><figcaption><b>Your cover</b><span>Your title, your name and the thing your followers know you for.</span></figcaption></figure>
+        <figure><button type="button" class="sw-pg" aria-label="Read the contents page full size"><img src="img/book/gelato-contents.jpg" alt="Contents page" width="692" height="1037" loading="lazy"></button><figcaption><b>Contents</b><span>Every chapter comes from what your followers ask about most.</span></figcaption></figure>
+        <figure><button type="button" class="sw-pg" aria-label="Read the base recipe full size"><img src="img/book/gelato-base.jpg" alt="The base recipe page" width="692" height="1037" loading="lazy"></button><figcaption><b>Your method</b><span>The one base everything else builds on, written from how you make it.</span></figcaption></figure>
+        <figure><button type="button" class="sw-pg" aria-label="Read the recipe page full size"><img src="img/book/gelato-recipe.jpg" alt="A recipe page" width="692" height="1037" loading="lazy"></button><figcaption><b>A recipe page</b><span>Your amounts, your steps and your tips, from the video it came from.</span></figcaption></figure>
+        <figure><button type="button" class="sw-pg" aria-label="Read the planner full size"><img src="img/book/gelato-planner.jpg" alt="A flavour planner" width="692" height="1037" loading="lazy"></button><figcaption><b>Printables</b><span>Planners and checklists your followers print out and keep using.</span></figcaption></figure>
+      </div>
+      <div class="sw-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
   </div>
+  <dialog class="sw-full" aria-label="Page viewer">
+    <div class="sw-zoom"><img src="" alt=""></div>
+    <div class="sw-top"><b class="sw-t">Gelato at Home</b><button type="button" class="sw-x" aria-label="Close">&times;</button></div>
+    <div class="sw-bar"><button type="button" class="sw-prev" aria-label="Previous page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="sw-z">Zoom in</button><button type="button" class="sw-next" aria-label="Next page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </dialog>
 </section>
 
 <section class="fit audience" id="audience">
@@ -799,9 +893,24 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   var last=-1, nt=null, raf=0;
   function rel(el){ var a=el.getBoundingClientRect(), b=phone.getBoundingClientRect(); return {x:a.left-b.left+a.width/2, y:a.top-b.top+a.height/2}; }
   function showTap(pt,t){ if(t<=0||t>=1){ tap.style.opacity='0'; return; } tap.style.left=pt.x+'px'; tap.style.top=pt.y+'px'; var s=t<.5?1.4-.8*(t/.5):.6+.4*((t-.5)/.5); tap.style.opacity=(t<.15?t/.15:t>.8?(1-t)/.2:1).toFixed(2); tap.style.transform='scale('+s.toFixed(2)+')'; }
+  // big screens: scrolling plays the purchase. Phones: it plays by itself on a loop while the phone is on screen.
+  var loopP=0, t0=0, running=false, seen=false, LOOP=11500, WAIT=1200, RUN=8000, FADE=350, scrs=[].slice.call(phone.querySelectorAll('.scr'));
+  function tick(now){
+    if(!running) return; if(!t0) t0=now;
+    var t=(now-t0)%LOOP; loopP=clamp((t-WAIT)/RUN);
+    var f=t<FADE?t/FADE:t>LOOP-FADE?(LOOP-t)/FADE:1; scrs.forEach(function(s){ s.style.filter=f<1?'opacity('+f.toFixed(3)+')':''; });
+    upd(); requestAnimationFrame(tick);
+  }
+  function play(){ var on=!desk.matches&&seen; if(on===running) return; running=on;
+    if(on){ t0=0; requestAnimationFrame(tick); } else { scrs.forEach(function(s){ s.style.filter=''; }); upd(); } }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; play(); },{threshold:.35}).observe(phone);
+  else seen=true;
+  if(desk.addEventListener) desk.addEventListener('change',play);
+  play();
   function upd(){
-    var el=desk.matches?hero:bs, r=el.getBoundingClientRect(), total=el.offsetHeight-innerHeight*(desk.matches?1:.92), p=clamp(-r.top/Math.max(total,1));
-    if(!desk.matches){ p=clamp((-r.top+innerHeight*.04)/Math.max(total,1)); }
+    var p;
+    if(desk.matches){ var r=hero.getBoundingClientRect(), total=hero.offsetHeight-innerHeight; p=clamp(-r.top/Math.max(total,1)); }
+    else p=loopP;
     var z=seg(p,.1,.3), t1=clamp((p-.3)/.08), sh=seg(p,.38,.52), t2=clamp((p-.64)/.08), dn=seg(p,.72,.84);
     // zoom into the link card
     var sw=igc.clientWidth, shh=igc.clientHeight, cx=card.offsetLeft+card.offsetWidth/2, cy=card.offsetTop+card.offsetHeight/2;
@@ -820,8 +929,34 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     var st=z<.5?0:(sh<.5?1:(dn<.5?2:3));
     if(st!==last){ last=st; note.classList.add('swap'); clearTimeout(nt); nt=setTimeout(function(){ note.textContent=NOTES[st]; note.classList.remove('swap'); },200); }
   }
-  var req=function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; upd(); }); };
+  var req=function(){ if(!raf&&desk.matches) raf=requestAnimationFrame(function(){ raf=0; upd(); }); };
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); upd();
+})();
+(function(){
+  // phones: the sample book as swipeable pages, each opens full size
+  var row=document.querySelector('.sw-row'), dlg=document.querySelector('.sw-full'); if(!row||!dlg) return;
+  var figs=[].slice.call(row.querySelectorAll('figure')), dots=[].slice.call(document.querySelectorAll('.sw-dots i'));
+  var zoom=dlg.querySelector('.sw-zoom'), img=zoom.querySelector('img'), ttl=dlg.querySelector('.sw-t'), bz=dlg.querySelector('.sw-z'), bp=dlg.querySelector('.sw-prev'), bn=dlg.querySelector('.sw-next'), cur=0, opener=null;
+  function onRow(){ var mid=row.scrollLeft+row.clientWidth*.4, k=0; figs.forEach(function(f,i){ if(f.offsetLeft<=mid) k=i; }); if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4) k=figs.length-1; dots.forEach(function(d,i){ d.classList.toggle('on',i===k); }); }
+  row.addEventListener('scroll',function(){ requestAnimationFrame(onRow); },{passive:true});
+  function setZoom(big,x,y){
+    var fx=x==null?.5:(x+zoom.scrollLeft)/Math.max(img.offsetWidth,1), fy=y==null?.25:(y+zoom.scrollTop-img.offsetTop)/Math.max(img.offsetHeight,1);
+    dlg.classList.toggle('big',big); bz.textContent=big?'Zoom out':'Zoom in';
+    if(big&&x==null){ zoom.scrollLeft=0; zoom.scrollTop=0; }
+    else if(big){ zoom.scrollLeft=fx*img.offsetWidth-x; zoom.scrollTop=img.offsetTop+fy*img.offsetHeight-y; }
+    else zoom.scrollTop=0;
+  }
+  function show(i){ cur=Math.max(0,Math.min(figs.length-1,i)); var f=figs[cur], s=f.querySelector('img');
+    img.src=s.getAttribute('src'); img.alt=s.alt; ttl.textContent=f.querySelector('b').textContent;
+    bp.disabled=cur===0; bn.disabled=cur===figs.length-1; setZoom(false); }
+  figs.forEach(function(f,i){ f.querySelector('.sw-pg').addEventListener('click',function(){ opener=this; show(i); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); document.documentElement.style.overflow='hidden'; }); });
+  img.addEventListener('click',function(e){ setZoom(!dlg.classList.contains('big'),e.clientX,e.clientY); });
+  bz.addEventListener('click',function(){ setZoom(!dlg.classList.contains('big')); });
+  bp.addEventListener('click',function(){ show(cur-1); }); bn.addEventListener('click',function(){ show(cur+1); });
+  function close(){ if(dlg.open&&dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.querySelector('.sw-x').addEventListener('click',close);
+  dlg.addEventListener('close',function(){ document.documentElement.style.overflow=''; if(opener){ figs[cur].querySelector('.sw-pg').focus(); figs[cur].scrollIntoView({block:'nearest',inline:'start'}); } });
+  var big=window.matchMedia('(min-width: 861px)'); if(big.addEventListener) big.addEventListener('change',function(){ if(big.matches) close(); });
 })();
 (function(){
   var sc=document.querySelector('.ex-scroll'), bk=document.querySelector('.book3d'), cap=document.querySelector('.ex-cap'); if(!sc||!bk) return;
@@ -848,6 +983,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   var NOTES=[['Your cover','Your title, your name and the thing your followers know you for.'],['Contents','Every chapter comes from what your followers ask about most.'],['A recipe page','Your amounts, your steps and your tips, from the video it came from.'],['Printables','Planners and checklists your followers print out and keep using.']];
   var seg=function(p,a,b){return ease(clamp((p-a)/(b-a)))};
   function upd(){
+    if(!sc.offsetParent) return;
     var r=sc.getBoundingClientRect(), total=r.height-innerHeight*.8, p=clamp(-r.top/Math.max(total,1));
     var o=seg(p,.04,.32), rh=seg(p,.38,.5), a=seg(p,.44,.62), b=seg(p,.62,.84), showR=p>=.86;
     bk.style.setProperty('--o',o.toFixed(4)); bk.style.setProperty('--f','0');
