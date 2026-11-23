@@ -37,8 +37,8 @@
   --measure:36rem;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--blue)}
+body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--blue);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:6px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
@@ -503,7 +503,8 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 .ex-swipe,.sw-full,.ex-mob{display:none}
 @media (max-width:860px){
   section{padding:3.75rem 0}
-  .hero{padding:6.25rem 0 3.5rem}
+  .hero{padding:0}
+  .hero-pin{padding:6.25rem 0 3.5rem}
   .hero .wrap{gap:2.25rem}
   .cta-row{margin-top:1.8rem}
   /* the phone plays the purchase by itself, no scroll pinning */
