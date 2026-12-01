@@ -483,6 +483,26 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 .copy small{font-size:.8rem;font-weight:700;background:rgba(255,255,255,.18);padding:.15rem .55rem;border-radius:999px}
 .copy.done small{background:var(--butter);color:var(--ink)}
 
+/* contact form */
+.lead{margin-top:2rem;display:grid;gap:1rem;max-width:38rem}
+.lead-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lf{display:grid;gap:.4rem;font-weight:600;font-size:.95rem;color:#d4d7e3}
+.lf input{font:inherit;font-weight:500;font-size:1.0625rem;min-height:3.1rem;padding:0 1rem;border-radius:8px;border:1.5px solid rgba(255,255,255,.38);background:rgba(255,255,255,.08);color:#fff;width:100%}
+.lf input::placeholder{color:rgba(255,255,255,.45)}
+.lf input:focus{outline:none;border-color:var(--butter);background:rgba(255,255,255,.13)}
+.lf input[aria-invalid=true]{border-color:#ffb4aa}
+.lead .btn{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+.lead .btn:disabled{opacity:.6;cursor:default;transform:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact .lead-msg{margin:0;min-height:1.4em;font-size:.98rem;color:#d4d7e3}
+.contact .lead-msg.err{color:#ffb4aa}
+.contact .lead-done{margin:0;font-family:var(--display);font-size:1.5rem;line-height:1.25;color:#fff;max-width:30rem}
+.lead-alt{margin-top:1.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;color:#a9afc6;font-size:.95rem}
+@media (max-width:640px){.lead-row{grid-template-columns:1fr}.lead .btn{justify-self:stretch;text-align:center;min-height:3.25rem}}
+/* audience: what we read and who it fits, in one section */
+.ck-h{font-size:1.05rem;font-weight:700;margin-bottom:.9rem}
+.checks + .ck-h{margin-top:2.2rem}
+
 @media (max-width:860px){
   .hero{padding:7rem 0 4.5rem}
   .wall{left:-20%;right:-20%;top:-10%;opacity:.55}
@@ -511,8 +531,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   .cta-row{margin-top:1.8rem}
   /* the phone plays the purchase by itself, no scroll pinning */
   .bio-scroll{height:auto}
-  .bio-stick{position:static;width:min(17rem,76vw)}
-  .bio .phone{aspect-ratio:393/660}
+  .bio-stick{position:static;width:min(17.5rem,80vw)}
   .bio-note{margin-top:.8rem;font-size:.9rem}
   /* the sample book: one page at a time, swipe to the next */
   .ex-scroll{display:none}
@@ -539,7 +558,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   .sw-zoom{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding:3.5rem 0 5.5rem}
   .sw-zoom img{display:block;width:100%;height:auto;cursor:zoom-in}
   .sw-full.big .sw-zoom{place-items:start}
-  .sw-full.big .sw-zoom img{width:692px;max-width:none;cursor:zoom-out}
+  .sw-full.big .sw-zoom img{width:720px;max-width:none;cursor:zoom-out}
   .sw-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(.4rem + env(safe-area-inset-top)) .5rem .4rem 1.25rem;background:linear-gradient(var(--blue-deep) 60%,rgba(14,23,53,0))}
   .sw-top b{font-family:var(--display);font-weight:400;font-size:1.1rem}
   .sw-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:.6rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(14,23,53,0),var(--blue-deep) 40%)}
@@ -605,7 +624,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
       <h1>Your followers keep asking. Sell them the answer.</h1>
       <p class="lede">We turn your best content into a guide or ebook your followers can buy from your link in bio. You post about it, we do everything else, and you keep 60% of every sale.</p>
       <div class="cta-row">
-        <a class="btn" href="mailto:hello@getbehindthebio.com?subject=Behind%20the%20Bio">Send us your handle</a>
+        <a class="btn" href="#contact" data-lead>Send us your handle</a>
         <a class="ghost" href="#how">See how it works</a>
       </div>
       <p class="free-note">It never costs you anything. We only earn when your followers buy.</p>
@@ -812,17 +831,25 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 <section class="fit audience" id="audience">
   <div class="wrap">
     <div>
-    <h2>What we do best: understanding your audience</h2>
+      <h2>What we do best: understanding your audience</h2>
       <p class="intro">Before anything gets written, we read what your followers already tell you. The product is built from that, so it answers the questions your audience keeps asking.</p>
+      <p class="aside">It's also how we tell if it's a fit. If your audience isn't asking for something, we'll say so.</p>
     </div>
     <div>
+      <h3 class="ck-h">What we read</h3>
       <ul class="checks">
         <li>Which posts people save, because saves show what they want to keep</li>
         <li>The questions that come up again and again in your comments</li>
         <li>What followers say they made from your videos, and where they got stuck</li>
         <li>The words you use, so the product sounds like you</li>
       </ul>
-      <p class="aside">It's also how we tell if it's a fit. If your audience isn't asking for something, we'll say so.</p>
+      <h3 class="ck-h">It works best if</h3>
+      <ul class="checks">
+        <li>You have 10,000 followers or more</li>
+        <li>Your audience is active: people comment, save your posts and ask the same questions</li>
+        <li>You post regularly and your recent posts still get seen</li>
+        <li>You don't have your own product yet, or it's been "coming soon" for a while</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -850,18 +877,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   </div>
 </section>
 
-<section class="fit">
-  <div class="wrap">
-    <h2>This works best if</h2>
-    <ul class="checks">
-      <li>You have 10,000 followers or more, with no upper limit</li>
-      <li>Your audience is active, not just big: people comment, save your posts and ask the same questions again and again</li>
-      <li>You post regularly and your recent posts still get seen</li>
-      <li>You don't have your own product yet, or it's been "coming soon" for a while</li>
-    </ul>
-  </div>
-</section>
-
 <section class="faq" id="faq">
   <div class="wrap">
     <h2>Questions creators ask first</h2>
@@ -877,13 +892,22 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   <div class="wrap">
     <h2>Send us your handle and we'll tell you what we'd make</h2>
     <p>We'll look at your account and reply with one product idea and why it fits your audience. If it's not a fit, we'll say so.</p>
-    <div class="cta-row"><a class="btn" href="mailto:hello@getbehindthebio.com?subject=Behind%20the%20Bio">Email us</a><button class="copy" type="button" data-email="hello@getbehindthebio.com"><span>hello@getbehindthebio.com</span><small>Copy</small></button></div>
+    <form class="lead" id="leadForm" novalidate>
+      <div class="lead-row">
+        <label class="lf"><span>Your handle</span><input name="handle" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+        <label class="lf"><span>Your email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" enterkeyhint="send"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">Send us your handle</button>
+      <p class="lead-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="lead-alt"><span>We only use your email to reply to you. Prefer to write yourself?</span><button class="copy" type="button" data-email="hello@getbehindthebio.com"><span>hello@getbehindthebio.com</span><small>Copy</small></button></div>
     <div class="about"><img class="me" src="img/vili.jpg" alt="Vili" width="64" height="64" loading="lazy"><p>Behind the Bio is a small product studio in Helsinki. We turn creators' content into guides and ebooks their followers buy, from the first read of your comments to the store and buyer emails. Vili, our founder, answers every email.</p></div>
   </div>
 </section>
 </main>
 
-<a class="float-cta" href="mailto:hello@getbehindthebio.com?subject=Behind%20the%20Bio" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="long">Send us your handle</span><span class="short">Email us</span></a>
+<a class="float-cta" href="#contact" data-lead aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="long">Send us your handle</span><span class="short">Email us</span></a>
 <footer><div class="wrap"><span>&copy; 2026 Behind the Bio</span><span class="ft-links"><a href="mailto:hello@getbehindthebio.com">hello@getbehindthebio.com</a><span>Helsinki, Finland</span></span></div></footer>
 
 <script>
@@ -953,7 +977,9 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     else zoom.scrollTop=0;
   }
   function show(i){ cur=Math.max(0,Math.min(figs.length-1,i)); var f=figs[cur], s=f.querySelector('img');
-    img.src=s.getAttribute('src'); img.alt=s.alt; ttl.textContent=f.querySelector('b').textContent;
+    // show the small page at once, then swap in the sharp 2x page when it has loaded
+    var small=s.getAttribute('src'), sharp=small.replace('img/book/','img/book/2x/'), at=cur, hi=new Image();
+    img.src=small; img.alt=s.alt; hi.onload=function(){ if(cur===at&&dlg.open) img.src=sharp; }; hi.src=sharp; ttl.textContent=f.querySelector('b').textContent;
     bp.disabled=cur===0; bn.disabled=cur===figs.length-1; setZoom(false); }
   figs.forEach(function(f,i){ f.querySelector('.sw-pg').addEventListener('click',function(){ opener=this; show(i); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); document.documentElement.style.overflow='hidden'; }); });
   img.addEventListener('click',function(e){ setZoom(!dlg.classList.contains('big'),e.clientX,e.clientY); });
@@ -1121,6 +1147,65 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     var el=document.getElementById('c'+c);if(el)el.checked=true;setCur(c);})();
   fS.value=sliderFromFollowers(state.followers);
   render();
+})();
+(function(){
+  // Anonymous visit counting and the contact form. Both go to a Google Sheet through an Apps Script web app
+  // (apps-script/site-stats.gs). No cookies, nothing kept in the browser. Empty STATS_URL: nothing is counted
+  // and the form opens the visitor's email app instead.
+  var STATS_URL='';
+  var q=new URLSearchParams(location.search), src=(q.get('v')||q.get('ref')||q.get('utm_campaign')||q.get('utm_source')||'').slice(0,40), ref='';
+  try{ if(document.referrer){ var rh=new URL(document.referrer).hostname; if(rh!==location.hostname) ref=rh; } }catch(e){}
+  var id=Math.random().toString(36).slice(2,10), dev=innerWidth<861?'phone':'computer';
+  var seen=[], evs=[], maxSc=0, active=0, since=document.visibilityState==='visible'?Date.now():0, lastKey='';
+  function base(t){ return {t:t,id:id,src:src,ref:ref,dev:dev,w:innerWidth}; }
+  function send(o){ if(!STATS_URL) return; var body=JSON.stringify(o);
+    try{ if(navigator.sendBeacon&&navigator.sendBeacon(STATS_URL,new Blob([body],{type:'text/plain'}))) return; }catch(e){}
+    try{ fetch(STATS_URL,{method:'POST',body:body,mode:'no-cors',keepalive:true}); }catch(e){} }
+  function ev(name){ if(evs.indexOf(name)<0&&evs.length<40) evs.push(name); }
+  send(base('view'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var n=e.target.id||e.target.classList[0]; if(seen.indexOf(n)<0) seen.push(n); io.unobserve(e.target); }); },{rootMargin:'-45% 0px -45% 0px'});
+    [].forEach.call(document.querySelectorAll('main > section'),function(sec){ io.observe(sec); });
+  }
+  addEventListener('scroll',function(){ var h=document.documentElement.scrollHeight; if(h) maxSc=Math.max(maxSc,Math.min(100,(scrollY+innerHeight)/h*100)); },{passive:true});
+  function flush(){ if(since){ active+=Date.now()-since; since=0; }
+    var o=base('end'); o.s=Math.round(active/1000); o.sc=Math.round(maxSc); o.sec=seen.join(' '); o.ev=evs.join(' ');
+    var key=[o.s,o.sc,o.sec,o.ev].join('|'); if(key!==lastKey){ lastKey=key; send(o); } }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') flush(); else since=Date.now(); });
+  addEventListener('pagehide',flush);
+  var faqs=[].slice.call(document.querySelectorAll('.faq summary'));
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a,button,summary'); if(!a) return;
+    if(a.matches('.hero .btn')) ev('cta-hero'); else if(a.matches('.float-cta')) ev('cta-float'); else if(a.matches('.ghost')) ev('how');
+    else if(a.matches('.sw-pg')) ev('book-open'); else if(a.matches('.sw-z')) ev('book-zoom'); else if(a.matches('.ex-next,.ex-prev')) ev('book-turn');
+    else if(a.matches('.copy')) ev('copy-email'); else if(a.matches('a[href^="mailto:"]')) ev('mailto');
+    else if(a.matches('summary')) ev('faq'+(faqs.indexOf(a)+1)); },true);
+  var calc=document.querySelector('.calc'); if(calc) calc.addEventListener('input',function(){ ev('calc'); });
+  var row=document.querySelector('.sw-row'); if(row) row.addEventListener('scroll',function(){ if(row.scrollLeft>40) ev('book-swipe'); },{passive:true});
+
+  // buttons that say "Send us your handle" scroll to the form; on a computer the cursor also goes to the handle field
+  var form=document.getElementById('leadForm'); if(!form) return;
+  var touch=matchMedia('(pointer: coarse)').matches, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('[data-lead]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault();
+    form.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+    if(!touch) setTimeout(function(){ form.handle.focus({preventScroll:true}); },calm?0:600); }); });
+  var msg=form.querySelector('.lead-msg'), btn=form.querySelector('button[type=submit]');
+  function say(t,bad){ msg.className='lead-msg'+(bad?' err':''); msg.textContent=t; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  form.addEventListener('submit',function(e){ e.preventDefault();
+    var h=form.handle.value.trim().replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/i,'').replace(/[/?#].*$/,''), em=form.email.value.trim();
+    if(h&&h.charAt(0)!=='@') h='@'+h;
+    var badH=h.length<2, badE=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+    form.handle.setAttribute('aria-invalid',badH?'true':'false'); form.email.setAttribute('aria-invalid',badE?'true':'false');
+    if(badH||badE){ say(badH?'Add your Instagram or TikTok handle.':'Add the email we should reply to.',true); (badH?form.handle:form.email).focus(); return; }
+    function mail(){ ev('form-mail'); say('Your email app should open with your handle filled in. Press send there.');
+      location.href='mailto:hello@getbehindthebio.com?subject='+encodeURIComponent('My handle: '+h)+'&body='+encodeURIComponent('Hi, my handle is '+h+'.\n'); }
+    if(!STATS_URL){ mail(); return; }
+    btn.disabled=true; say('Sending…');
+    var o=base('lead'); o.handle=h; o.email=em; o.hp=form.hp.value;
+    fetch(STATS_URL,{method:'POST',body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(function(r){ if(!r||!r.ok) throw 0;
+      ev('form-sent'); form.innerHTML='<p class="lead-done">Thanks! We\'ll look at '+esc(h)+' and reply to '+esc(em)+'.</p>'; })
+      .catch(function(){ btn.disabled=false; mail(); });
+  });
 })();
 </script>
 </body>
