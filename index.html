@@ -1148,7 +1148,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   // Anonymous visit counting and the contact form. Both go to a Google Sheet through an Apps Script web app
   // (apps-script/site-stats.gs). No cookies, nothing kept in the browser. Empty STATS_URL: nothing is counted
   // and the form opens the visitor's email app instead.
-  var STATS_URL='';
+  var STATS_URL='https://script.google.com/macros/s/AKfycbzwGQgUnQQASyzOcbDWZomEIM1RQ0kKk2ClZliEeDwX6Fq9_7S_Le8xv2wDQLGqfiHWMQ/exec';
   var q=new URLSearchParams(location.search), src=(q.get('v')||q.get('ref')||q.get('utm_campaign')||q.get('utm_source')||'').slice(0,40), ref='';
   try{ if(document.referrer){ var rh=new URL(document.referrer).hostname; if(rh!==location.hostname) ref=rh; } }catch(e){}
   var id=Math.random().toString(36).slice(2,10), dev=innerWidth<861?'phone':'computer';
