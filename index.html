@@ -159,7 +159,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .scr{position:absolute;left:0;right:0;top:2.6rem;bottom:0;overflow:hidden;background:#fff}
 .ig-in{position:relative;transform-origin:50% 30%;will-change:transform}
 .ig-in{--dim:0}
-.ig-in > :not(.ig-bio),.ig-bio > :not(.ig-shop){opacity:calc(1 - var(--dim) * .75);filter:blur(calc(var(--dim) * 1.5px))}
+/* no filter here: a blur on these rows drew a magenta line on real iPhones */
+.ig-in > :not(.ig-bio),.ig-bio > :not(.ig-shop){opacity:calc(1 - var(--dim) * .78)}
+.scr-veil{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
 .scr-done{transform:translateY(102%);z-index:3}
 .scr-shop{z-index:2;opacity:0}
 .sh-flash{position:absolute;inset:0;background:var(--butter);pointer-events:none;z-index:2}
@@ -661,6 +663,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
           <span>Your book is on its way to your inbox.</span>
           <div class="dn-mail"><span class="dn-ic"></span><span><b>The swirl roll book</b><small>Download your PDF</small></span></div>
         </div>
+        <span class="scr-veil" aria-hidden="true"></span>
         <span class="tap" aria-hidden="true"></span>
       </div>
       <p class="bio-note" aria-live="polite">The highlighted parts are what we build for you: the ebook and the link to sell it.</p>
@@ -895,16 +898,16 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   function rel(el){ var a=el.getBoundingClientRect(), b=phone.getBoundingClientRect(); return {x:a.left-b.left+a.width/2, y:a.top-b.top+a.height/2}; }
   function showTap(pt,t){ if(t<=0||t>=1){ tap.style.opacity='0'; return; } tap.style.left=pt.x+'px'; tap.style.top=pt.y+'px'; var s=t<.5?1.4-.8*(t/.5):.6+.4*((t-.5)/.5); tap.style.opacity=(t<.15?t/.15:t>.8?(1-t)/.2:1).toFixed(2); tap.style.transform='scale('+s.toFixed(2)+')'; }
   // big screens: scrolling plays the purchase. Phones: it plays by itself on a loop while the phone is on screen.
-  var loopP=0, t0=0, running=false, seen=false, LOOP=11500, WAIT=1200, RUN=8000, FADE=350, scrs=[].slice.call(phone.querySelectorAll('.scr'));
+  var loopP=0, t0=0, running=false, seen=false, LOOP=11500, WAIT=1200, RUN=8000, FADE=350, veil=phone.querySelector('.scr-veil');
   function tick(now){
     if(!running) return; if(!t0) t0=now;
     var t=(now-t0)%LOOP; loopP=clamp((t-WAIT)/RUN);
-    // fade to white between loops; on the way out only the receipt fades, so the screens under it never show through
-    var out=t>LOOP-FADE, f=t<FADE?t/FADE:out?(LOOP-t)/FADE:1; scrs.forEach(function(s){ s.style.filter=f<1?'opacity('+(out&&s!==done?0:f).toFixed(3)+')':''; });
+    // fade to white between loops with a white veil over the screen (no filters: they draw stray lines on iPhones)
+    var f=t<FADE?t/FADE:t>LOOP-FADE?(LOOP-t)/FADE:1; veil.style.opacity=(1-f).toFixed(3);
     upd(); requestAnimationFrame(tick);
   }
   function play(){ var on=!desk.matches&&seen; if(on===running) return; running=on;
-    if(on){ t0=0; requestAnimationFrame(tick); } else { scrs.forEach(function(s){ s.style.filter=''; }); upd(); } }
+    if(on){ t0=0; requestAnimationFrame(tick); } else { veil.style.opacity='0'; upd(); } }
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; play(); },{threshold:.35}).observe(phone);
   else seen=true;
   if(desk.addEventListener) desk.addEventListener('change',play);
