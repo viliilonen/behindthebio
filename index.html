@@ -883,9 +883,11 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     <h2>Questions creators ask first</h2>
     <details><summary>Who owns the product?</summary><p>You do. It's sold under your name, on your page. We keep the right to show it in our portfolio only if you say yes.</p></details>
     <details><summary>What if it doesn't sell?</summary><p>Then neither of us earns, and you haven't paid anything. That's why we only work with accounts where we can see the demand in the comments first.</p></details>
-    <details><summary>Where does it sell, and who handles taxes?</summary><p>On the link-in-bio store you already use, like Beacons or Stan, or on a store we set up for you. Platforms that act as the seller of record handle VAT and sales tax for each purchase.</p></details>
+    <details><summary>Where does it sell, and who handles taxes?</summary><p>On its own page with your name on it, linked from your bio. Checkout runs on Payhip, which collects VAT and sales tax on each purchase. Your 60% lands in your PayPal after every sale.</p></details>
     <details><summary>Will it sound like me?</summary><p>We write from your captions, videos and comments, and you edit anything that feels off before it goes live. Nothing is published without your approval.</p></details>
     <details><summary>How much of my time does it take?</summary><p>About two to three hours in total: a 20-minute form, one read-through of the product, and a few posts about it at launch. No calls needed.</p></details>
+    <details><summary>Is it a printed book?</summary><p>No, it's a digital book. Your followers buy a PDF and open it on their phone straight away. Nothing to print, stock or ship.</p></details>
+    <details><summary>What if I change my mind?</summary><p>Before the book goes on sale you can walk away, and it costs you nothing. The book just isn't published. After launch the agreement runs for 12 months, and from then on either of us can end it with 30 days' notice.</p></details>
   </div>
 </section>
 
@@ -1154,7 +1156,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   var id=Math.random().toString(36).slice(2,10), dev=innerWidth<861?'phone':'computer';
   var seen=[], evs=[], maxSc=0, active=0, since=document.visibilityState==='visible'?Date.now():0, lastKey='';
   function base(t){ return {t:t,id:id,src:src,ref:ref,dev:dev,w:innerWidth}; }
-  function send(o){ if(!STATS_URL) return; var body=JSON.stringify(o);
+  function send(o){ if(!STATS_URL||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return; var body=JSON.stringify(o);
     try{ if(navigator.sendBeacon&&navigator.sendBeacon(STATS_URL,new Blob([body],{type:'text/plain'}))) return; }catch(e){}
     try{ fetch(STATS_URL,{method:'POST',body:body,mode:'no-cors',keepalive:true}); }catch(e){} }
   function ev(name){ if(evs.indexOf(name)<0&&evs.length<40) evs.push(name); }
