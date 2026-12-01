@@ -899,7 +899,8 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   function tick(now){
     if(!running) return; if(!t0) t0=now;
     var t=(now-t0)%LOOP; loopP=clamp((t-WAIT)/RUN);
-    var f=t<FADE?t/FADE:t>LOOP-FADE?(LOOP-t)/FADE:1; scrs.forEach(function(s){ s.style.filter=f<1?'opacity('+f.toFixed(3)+')':''; });
+    // fade to white between loops; on the way out only the receipt fades, so the screens under it never show through
+    var out=t>LOOP-FADE, f=t<FADE?t/FADE:out?(LOOP-t)/FADE:1; scrs.forEach(function(s){ s.style.filter=f<1?'opacity('+(out&&s!==done?0:f).toFixed(3)+')':''; });
     upd(); requestAnimationFrame(tick);
   }
   function play(){ var on=!desk.matches&&seen; if(on===running) return; running=on;
@@ -916,13 +917,14 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     // zoom into the link card
     var sw=igc.clientWidth, shh=igc.clientHeight, cx=card.offsetLeft+card.offsetWidth/2, cy=card.offsetTop+card.offsetHeight/2;
     var n=card; cx=0; cy=0; while(n&&n!==ig){ cx+=n.offsetLeft; cy+=n.offsetTop; n=n.offsetParent; } cx+=card.offsetWidth/2; cy+=card.offsetHeight/2;
-    var k=1+.06*z, cw=card.offsetWidth, ch=card.offsetHeight, cl=cx-cw/2, ct=cy-ch/2;
+    // the store page grows out of the card as it looks on screen: zoomed by k and with its glow ring, so no edge of the card peeks out beside it
+    var k=1+.06*z, ring=3+4*z, cw=card.offsetWidth*k+2*ring, ch=card.offsetHeight*k+2*ring+4, cl=cx-cw/2, ct=cy-(ch-4)/2;
     ig.style.setProperty('--dim',z.toFixed(3));
     ig.style.transformOrigin=cx+'px '+cy+'px';
     ig.style.transform='scale('+k.toFixed(3)+')';
     cbtn.style.transform=(t1>.3&&t1<.75)?'scale(.9)':'';
     var q=1-sh, ins=[ct*q, (sw-cl-cw)*q, (shh-ct-ch)*q, cl*q].map(function(v){return Math.max(0,v).toFixed(1)+'px'}).join(' ');
-    shop.style.opacity=sh>.001?'1':'0'; shop.style.clipPath='inset('+ins+' round '+(11*q+2).toFixed(1)+'px)';
+    shop.style.opacity=sh>.001?'1':'0'; shop.style.clipPath='inset('+ins+' round '+((11*k+ring)*q+2).toFixed(1)+'px)';
     flash.style.opacity=Math.max(0,1-sh*1.6).toFixed(3); shopIn.style.transform='scale('+(.92+.08*sh).toFixed(3)+')';
     buy.classList.toggle('press',t2>.3&&t2<.75);
     done.style.transform='translateY('+(102*(1-dn)).toFixed(2)+'%)';
