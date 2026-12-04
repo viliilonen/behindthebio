@@ -734,10 +734,10 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
         </div>
         <div class="field">
           <div class="row"><label for="priceNum">Price of the product</label>
-            <span class="numwrap"><span aria-hidden="true" id="curSym">$</span><input class="num" id="priceNum" type="text" inputmode="decimal" autocomplete="off" value="19" aria-describedby="priceErr"></span></div>
-          <input type="range" id="price" min="5" max="99" step="1" value="19" aria-label="Price slider">
+            <span class="numwrap"><span aria-hidden="true" id="curSym">$</span><input class="num" id="priceNum" type="text" inputmode="decimal" autocomplete="off" value="15" aria-describedby="priceErr"></span></div>
+          <input type="range" id="price" min="5" max="99" step="1" value="15" aria-label="Price slider">
           <div class="ends"><span id="priceMin">$5</span><span id="priceMax">$99</span></div>
-          <p class="err" id="priceErr" hidden>Type a price, like 19 or 14.99.</p>
+          <p class="err" id="priceErr" hidden>Type a price, like 15 or 14.99.</p>
         </div>
         <div class="field">
           <fieldset>
@@ -1074,7 +1074,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   var $=function(id){return document.getElementById(id)};
   var fS=$('followers'),pS=$('price'),fN=$('followersNum'),pN=$('priceNum'),rN=$('rateNum');
   var MIN=1000,MAX=3000000;
-  var state={followers:48000,price:19,rate:0.5};
+  var state={followers:48000,price:15,rate:0.5};
   var CUR={USD:'$',EUR:'€',GBP:'£',AUD:'A$',CAD:'C$'};
   var cur='USD',usd;
   function setCur(c){cur=c;
