@@ -99,13 +99,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:52;opa
 .v0 .mini i.t{height:6px;width:90%}.v0 .mini i.s{width:55%;opacity:.6}
 .v0 .mini b{margin-top:auto;height:30px;border-radius:2px;background:var(--linen);opacity:.8}
 .v0 .free{position:absolute;left:50%;top:30px;margin-left:8px;background:var(--butter);color:var(--ink);font-size:.7rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;transform:rotate(6deg);white-space:nowrap}
-.v5 .form{position:absolute;left:12px;right:12px;top:12px;display:grid;gap:7px}
-.v5 .form span{display:grid;gap:3px}
-.v5 .form i{display:block;height:3px;width:40%;border-radius:2px;background:#c9cbd6}
-.v5 .form em{display:block;height:12px;border-radius:3px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
-.v5 .form em::after{content:"";position:absolute;left:4px;top:4px;height:3px;width:60%;border-radius:2px;background:var(--ink)}
-.v5 .form em.half::after{width:32%}
-.v5 .mins{position:absolute;right:10px;bottom:8px;font-family:var(--display);font-size:.95rem;color:var(--ink);background:var(--butter);padding:.05rem .45rem;border-radius:4px}
+.v5 .mail{position:absolute;left:10px;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;display:grid;gap:5px;box-shadow:0 6px 14px -8px rgba(22,34,74,.45)}
+.v5 .mail span{display:flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.v5 .mail span::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%2316224a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.v5 .mail em{flex:1;height:3px;border-radius:2px;background:#c9cbd6;transform-origin:left}
 .v3 .stamp{position:absolute;right:14%;top:34px;border:2.5px solid var(--butter);color:var(--butter);font-family:var(--display);font-size:1.05rem;padding:.05rem .5rem;border-radius:5px;transform:rotate(-12deg);background:rgba(251,250,246,.85)}
 .v4 .note{position:absolute;left:10px;right:10px;top:14px;display:flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;box-shadow:0 6px 14px -8px rgba(22,34,74,.45)}
 .v4 .note.n2{top:56px}
@@ -119,7 +116,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:52;opa
   .steps li.on .v2 .pg i,.steps li.on .v2 .pg b{animation:typeit .45s ease-out both;transform-origin:left}
   .steps li.on .v2 .pg :nth-child(2){animation-delay:.25s}.steps li.on .v2 .pg :nth-child(3){animation-delay:.45s}.steps li.on .v2 .pg :nth-child(4){animation-delay:.65s}.steps li.on .v2 .pg :nth-child(5){animation-delay:.85s}
   .steps li.on .v0 .mini{animation:bubin .5s cubic-bezier(.2,.9,.3,1.2) both}.steps li.on .v0 .free{animation:stampin2 .45s cubic-bezier(.3,1.6,.4,1) .4s both}
-  .steps li.on .v5 .form em::after{animation:typeit .5s ease-out both;transform-origin:left}.steps li.on .v5 .form span:nth-child(2) em::after{animation-delay:.35s}.steps li.on .v5 .form span:nth-child(3) em::after{animation-delay:.7s}
+  .steps li.on .v5 .mail em{animation:typeit .5s ease-out both}.steps li.on .v5 .mail span:nth-child(2) em{animation-delay:.35s}.steps li.on .v5 .mail span:nth-child(3) em{animation-delay:.7s}
   @keyframes stampin2{from{opacity:0;transform:rotate(6deg) scale(1.8)}to{opacity:1;transform:rotate(6deg) scale(1)}}
   .steps li.on .v3 .stamp{animation:stampin .45s cubic-bezier(.3,1.6,.4,1) .35s both}
   .steps li.on .v4 .note{animation:notein .5s cubic-bezier(.2,.9,.3,1.1) both}.steps li.on .v4 .note.n2{animation-delay:.6s}
@@ -684,8 +681,8 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
           <div class="sh-body">
             <small>kettle &amp; crumb</small>
             <b>The swirl roll book</b>
-            <span class="sh-meta">PDF, 48 pages, 12 recipes</span>
-            <div class="sh-row"><span class="sh-price">$14</span><span class="sh-buy">Buy now</span></div>
+            <span class="sh-meta">PDF, 10 recipes</span>
+            <div class="sh-row"><span class="sh-price">$12</span><span class="sh-buy">Buy now</span></div>
             <p>One soft dough, twelve swirls and a planner for bake day.</p>
           </div>
           </div>
@@ -713,11 +710,11 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     <p class="intro">You don't write, design or set up anything. You check that it sounds like you, then you post about it.</p>
     <ol class="steps"><span class="steps-rib" aria-hidden="true"></span>
       <li><span class="who us">We do</span><div class="vis v0" aria-hidden="true"><div class="mini"><i class="t"></i><i class="s"></i><b></b></div><span class="free">Free sample</span></div><h3>You get a free sample</h3><p>We read your account and make a few sample pages from your own content, so you can see it before you decide.</p></li>
-      <li><span class="who you">You do</span><div class="vis v5" aria-hidden="true"><div class="form"><span><i></i><em></em></span><span><i></i><em></em></span><span><i></i><em class="half"></em></span></div><span class="mins">20 min</span></div><h3>A short form, about 20 minutes</h3><p>If you like the sample, you fill in a short online form about your recipes, your style and your price.</p></li>
-      <li><span class="who us">We do</span><div class="vis v3" aria-hidden="true"><div class="pg"><i class="t"></i><i></i><i class="s"></i><i></i></div><span class="stamp">Approved</span></div><h3>We build everything</h3><p>We write, edit and design the book in your voice and your look, and set up the store page. You give feedback until you're happy with it.</p></li>
-      <li><span class="who both">Together</span><div class="vis v4" aria-hidden="true"><div class="note"><span class="dot"></span><span><b>New order</b><small>The swirl roll book, $14</small></span></div><div class="note n2"><span class="dot"></span><span><b>New order</b><small>The swirl roll book, $14</small></span></div></div><h3>It goes live, you tell your audience</h3><p>We publish it for you, or you add it to your own store. Then you tell your followers about it in your own way.</p></li>
+      <li><span class="who you">You do</span><div class="vis v5" aria-hidden="true"><div class="mail"><span>Name on the cover<em></em></span><span>PayPal<em></em></span><span>Price<em></em></span></div></div><h3>A few questions by email</h3><p>If you like the sample, we send a recipe list made from your own videos. You cross out what you don't want and tell us the name for the cover, your PayPal and if the price works.</p></li>
+      <li><span class="who us">We do</span><div class="vis v3" aria-hidden="true"><div class="pg"><i class="t"></i><i></i><i class="s"></i><i></i></div><span class="stamp">Approved</span></div><h3>We build everything</h3><p>We write, edit and design the book in your voice and your look, and set up the store page. Photos come from your own videos, cleaned up, unless you'd rather send your own. You give feedback until you're happy with it.</p></li>
+      <li><span class="who both">Together</span><div class="vis v4" aria-hidden="true"><div class="note"><span class="dot"></span><span><b>New order</b><small>The swirl roll book, $12</small></span></div><div class="note n2"><span class="dot"></span><span><b>New order</b><small>The swirl roll book, $12</small></span></div></div><h3>It goes live, you tell your audience</h3><p>We publish it for you, or you add it to your own store. Then you tell your followers about it in your own way.</p></li>
     </ol>
-    <p class="time">Your part: a 20-minute form, your feedback on the draft and a few posts. You own the product and your name on it.</p>
+    <p class="time">Your part: a few answers by email, your feedback on the draft and a few posts. You own the product and your name on it.</p>
   </div>
 </section>
 
@@ -805,7 +802,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
   <div class="wrap">
     <div class="ex-text">
       <h2>What a finished product looks like</h2>
-      <p class="intro">A 40 to 60 page PDF built around what your audience already watches. Here is Gelato at Home, made for a made-up account.<span class="ex-d"> Click a page to turn it.</span><span class="ex-mob"> Swipe through it and tap a page to read it full size.</span></p>
+      <p class="intro">A PDF built around what your audience already watches. Here is Gelato at Home, made for a made-up account.<span class="ex-d"> Click a page to turn it.</span><span class="ex-mob"> Swipe through it and tap a page to read it full size.</span></p>
       <div class="ex-note ex-d"><b>Contents and recipes</b><span>Chapters come from what your followers ask about most. Every recipe has your amounts, your steps and your tips.</span></div>
       <div class="ex-steps ex-d" role="group" aria-label="Go to a part of the book"><button type="button" aria-pressed="false">Cover</button><button type="button" aria-pressed="true">Recipes</button><button type="button" aria-pressed="false">Printables</button></div>
       <span class="tag">Want to see a full sample made for your account? Send us your handle.</span>
@@ -905,7 +902,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     <details><summary>What if it doesn't sell?</summary><p>Then neither of us earns, and you haven't paid anything. That's why we only work with accounts where we can see the demand in the comments first.</p></details>
     <details><summary>Where does it sell, and who handles taxes?</summary><p>On its own page with your name on it, linked from your bio. Checkout runs on Payhip, which collects VAT and sales tax on each purchase. Your 60% lands in your PayPal after every sale.</p></details>
     <details><summary>Will it sound like me?</summary><p>We write from your captions, videos and comments, and you edit anything that feels off before it goes live. Nothing is published without your approval.</p></details>
-    <details><summary>How much of my time does it take?</summary><p>About two to three hours in total: a 20-minute form, one read-through of the product, and a few posts about it at launch. No calls needed.</p></details>
+    <details><summary>How much of my time does it take?</summary><p>A couple of hours in total: a few answers by email, one read-through of the draft, and a few posts about it at launch. No forms and no calls.</p></details>
     <details><summary>Is it a printed book?</summary><p>No, it's a digital book. Your followers buy a PDF and open it on their phone straight away. Nothing to print, stock or ship.</p></details>
     <details><summary>What if I change my mind?</summary><p>Before the book goes on sale you can walk away, and it costs you nothing. The book just isn't published. After launch the agreement runs for 12 months, and from then on either of us can end it with 30 days' notice.</p></details>
   </div>
